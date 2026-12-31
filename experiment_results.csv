@@ -1,0 +1,20 @@
+Run_ID,Stage,Subset,Algorithm,Seed,Hidden_Units,Activation,Optimizer,LR,Batch_Size,Scaler,Dropout,Weight_Decay,Input_Width,Param_Count,Best_Epoch,Stopping_Epoch,Train_Time_Sec,Accuracy,Precision,Recall,Specificity,F1,ROC_AUC,AP
+Baseline_Dummy_Val,Validation_Baseline,Validation,DummyClassifier(most_frequent),4032,N/A,N/A,N/A,N/A,N/A,StandardScaler,N/A,N/A,62,0,N/A,N/A,0.0003,0.890777,0.0,0.0,1.0,0.0,0.5,0.109223
+Baseline_LogReg_Val,Validation_Baseline,Validation,LogisticRegression(L2),4032,N/A,N/A,lbfgs,N/A,N/A,StandardScaler,N/A,L2(C=1.0),62,63,N/A,N/A,0.0137,0.902913,0.631579,0.266667,0.980926,0.375,0.790176,0.469995
+M1,Manual_Search,Validation,PyTorch_MLP,4032,"(32,)",ReLU,Adam,0.001,64,StandardScaler,0.0,0.0001,62,2049,13,23,0.6087,0.907767,0.75,0.233333,0.990463,0.355932,0.786285,0.481502
+M2,Manual_Search,Validation,PyTorch_MLP,4032,"(32,)",ReLU,SGD(m=0.9),0.001,64,StandardScaler,0.0,0.0001,62,2049,100,100,2.2648,0.904126,0.73913,0.188889,0.991826,0.300885,0.776067,0.450012
+M3,Manual_Search,Validation,PyTorch_MLP,4032,"(32,)",ReLU,AdamW,0.001,64,StandardScaler,0.0,0.0001,62,2049,13,23,0.6076,0.908981,0.758621,0.244444,0.990463,0.369748,0.786043,0.481183
+M4,Manual_Search,Validation,PyTorch_MLP,4032,"(32,)",ReLU,Adam,0.001,64,MinMaxScaler,0.0,0.0001,62,2049,23,33,0.8453,0.901699,0.621622,0.255556,0.980926,0.362205,0.781214,0.470705
+M5,Manual_Search,Validation,PyTorch_MLP,4032,"(32,)",ReLU,Adam,0.001,64,RobustScaler,0.0,0.0001,62,2049,13,23,0.579,0.906553,0.69697,0.255556,0.986376,0.373984,0.78574,0.470567
+M6,Manual_Search,Validation,PyTorch_MLP,4032,"(64, 32)",ReLU,Adam,0.001,64,StandardScaler,0.0,0.0001,62,6145,11,21,0.6559,0.902913,0.625,0.277778,0.979564,0.384615,0.779927,0.463476
+R1,Random_Search,Validation,PyTorch_MLP,4032,"(64, 32)",tanh,AdamW,0.01,32,MinMaxScaler,0.0,0.0001,62,6145,4,14,0.7881,0.907767,0.705882,0.266667,0.986376,0.387097,0.770936,0.482129
+R2,Random_Search,Validation,PyTorch_MLP,4032,"(64, 32)",ReLU,Adam,0.01,64,MinMaxScaler,0.0,0.0001,62,6145,7,17,0.5466,0.901699,0.615385,0.266667,0.979564,0.372093,0.776688,0.464168
+R3,Random_Search,Validation,PyTorch_MLP,4032,"(16,)",tanh,AdamW,0.0001,32,RobustScaler,0.2,0.0001,62,1025,98,100,4.3318,0.90534,0.666667,0.266667,0.983651,0.380952,0.780397,0.463008
+R4,Random_Search,Validation,PyTorch_MLP,4032,"(64,)",tanh,SGD(m=0.9),0.01,64,MinMaxScaler,0.0,0.0001,62,4097,65,75,1.7272,0.90534,0.6875,0.244444,0.986376,0.360656,0.786134,0.468039
+R5,Random_Search,Validation,PyTorch_MLP,4032,"(32,)",ReLU,AdamW,0.001,64,MinMaxScaler,0.0,0.0001,62,2049,23,33,0.8605,0.901699,0.615385,0.266667,0.979564,0.372093,0.780926,0.464155
+R6,Random_Search,Validation,PyTorch_MLP,4032,"(32,)",ReLU,SGD(m=0.9),0.0001,64,StandardScaler,0.0,0.0001,62,2049,100,100,2.2663,0.890777,0.0,0.0,1.0,0.0,0.746882,0.375658
+Final_Dummy_Test,Final_Test_Baseline,Test,DummyClassifier(most_frequent),4032,N/A,N/A,N/A,N/A,N/A,StandardScaler,N/A,N/A,63,0,N/A,N/A,0.0004,0.890777,0.0,0.0,1.0,0.0,0.5,0.109223
+Final_LogReg_Test,Final_Test_Baseline,Test,LogisticRegression(L2),4032,N/A,N/A,lbfgs,N/A,N/A,StandardScaler,N/A,L2(C=1.0),63,64,N/A,N/A,0.0122,0.911408,0.742857,0.288889,0.987738,0.416,0.796352,0.518267
+Final_MLP_R1_S1,Final_Test_MLP,Test,PyTorch_MLP(R1),4032,"(64, 32)",tanh,AdamW,0.01,32,MinMaxScaler,0.0,0.0001,63,6209,4,4,0.3075,0.912621,0.8,0.266667,0.991826,0.4,0.800318,0.518813
+Final_MLP_R1_S2,Final_Test_MLP,Test,PyTorch_MLP(R1),4033,"(64, 32)",tanh,AdamW,0.01,32,MinMaxScaler,0.0,0.0001,63,6209,4,4,0.312,0.90534,0.730769,0.211111,0.990463,0.327586,0.790115,0.515613
+Final_MLP_R1_S3,Final_Test_MLP,Test,PyTorch_MLP(R1),4034,"(64, 32)",tanh,AdamW,0.01,32,MinMaxScaler,0.0,0.0001,63,6209,4,4,0.3076,0.896845,0.857143,0.066667,0.998638,0.123711,0.816788,0.51842
