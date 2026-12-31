@@ -1,0 +1,973 @@
+{
+  "metadata": {
+    "student_name": "Mehmet Akif Çetinkaya",
+    "student_id": "23040202006",
+    "course": "FEE313 – Machine Learning",
+    "university": "İstanbul Topkapı Üniversitesi",
+    "seeds": {
+      "S1": 4032,
+      "S2": 4033,
+      "S3": 4034
+    },
+    "weight_decay": 0.0001,
+    "max_epochs": 100,
+    "early_stopping_patience": 10,
+    "decision_threshold": 0.5,
+    "package_versions": {
+      "python": "3.14.6",
+      "torch": "2.16.0+cpu",
+      "scikit-learn": "1.9.0",
+      "pandas": "3.0.3",
+      "numpy": "2.4.6",
+      "matplotlib": "3.11.0",
+      "seaborn": "0.13.2",
+      "requests": "2.34.2"
+    }
+  },
+  "dataset": {
+    "raw_rows": 4119,
+    "raw_cols": 21,
+    "exact_duplicates_removed": 0,
+    "duplicates_ignoring_duration_info": 19,
+    "rows_after_dedup": 4119,
+    "features_after_dropping_duration": 19,
+    "num_features": 9,
+    "cat_features": 10,
+    "genuine_nans_train": 0,
+    "pdays_999_train_count": 2378,
+    "pdays_999_train_pct": 96.24,
+    "pdays_contacted_train_count": 93,
+    "split_summary": [
+      {
+        "Subset": "Training (60%)",
+        "Rows": 2471,
+        "Share (%)": 59.99028890507405,
+        "Class 0 (no)": 2200,
+        "Class 1 (yes)": 271,
+        "Positive Rate (%)": 10.967219749089438
+      },
+      {
+        "Subset": "Validation (20%)",
+        "Rows": 824,
+        "Share (%)": 20.004855547462977,
+        "Class 0 (no)": 734,
+        "Class 1 (yes)": 90,
+        "Positive Rate (%)": 10.922330097087379
+      },
+      {
+        "Subset": "Test (20%, held-out)",
+        "Rows": 824,
+        "Share (%)": 20.004855547462977,
+        "Class 0 (no)": 734,
+        "Class 1 (yes)": 90,
+        "Positive Rate (%)": 10.922330097087379
+      },
+      {
+        "Subset": "Total (Deduplicated)",
+        "Rows": 4119,
+        "Share (%)": 100.0,
+        "Class 0 (no)": 3668,
+        "Class 1 (yes)": 451,
+        "Positive Rate (%)": 10.949259529011895
+      }
+    ],
+    "overlaps": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "unknown_summary": [
+      {
+        "Categorical_Feature": "job",
+        "Categories_in_Train": 12,
+        "Unknown_Count": 25,
+        "Unknown_Pct": 1.01,
+        "Most_Frequent_Category": "admin. (589, 23.8%)"
+      },
+      {
+        "Categorical_Feature": "marital",
+        "Categories_in_Train": 4,
+        "Unknown_Count": 10,
+        "Unknown_Pct": 0.4,
+        "Most_Frequent_Category": "married (1509, 61.1%)"
+      },
+      {
+        "Categorical_Feature": "education",
+        "Categories_in_Train": 7,
+        "Unknown_Count": 98,
+        "Unknown_Pct": 3.97,
+        "Most_Frequent_Category": "university.degree (760, 30.8%)"
+      },
+      {
+        "Categorical_Feature": "default",
+        "Categories_in_Train": 3,
+        "Unknown_Count": 488,
+        "Unknown_Pct": 19.75,
+        "Most_Frequent_Category": "no (1982, 80.2%)"
+      },
+      {
+        "Categorical_Feature": "housing",
+        "Categories_in_Train": 3,
+        "Unknown_Count": 61,
+        "Unknown_Pct": 2.47,
+        "Most_Frequent_Category": "yes (1320, 53.4%)"
+      },
+      {
+        "Categorical_Feature": "loan",
+        "Categories_in_Train": 3,
+        "Unknown_Count": 61,
+        "Unknown_Pct": 2.47,
+        "Most_Frequent_Category": "no (1998, 80.9%)"
+      },
+      {
+        "Categorical_Feature": "contact",
+        "Categories_in_Train": 2,
+        "Unknown_Count": 0,
+        "Unknown_Pct": 0.0,
+        "Most_Frequent_Category": "cellular (1574, 63.7%)"
+      },
+      {
+        "Categorical_Feature": "month",
+        "Categories_in_Train": 10,
+        "Unknown_Count": 0,
+        "Unknown_Pct": 0.0,
+        "Most_Frequent_Category": "may (834, 33.8%)"
+      },
+      {
+        "Categorical_Feature": "day_of_week",
+        "Categories_in_Train": 5,
+        "Unknown_Count": 0,
+        "Unknown_Pct": 0.0,
+        "Most_Frequent_Category": "thu (517, 20.9%)"
+      },
+      {
+        "Categorical_Feature": "poutcome",
+        "Categories_in_Train": 3,
+        "Unknown_Count": 0,
+        "Unknown_Pct": 0.0,
+        "Most_Frequent_Category": "nonexistent (2118, 85.7%)"
+      }
+    ],
+    "num_summary": [
+      {
+        "Feature": "age",
+        "Mean": 39.969,
+        "Median": 38.0,
+        "Std": 10.218,
+        "Min": 18.0,
+        "Max": 86.0,
+        "IQR": 15.0,
+        "IQR_Outliers": 19,
+        "Outlier_Pct": 0.77,
+        "Note": ""
+      },
+      {
+        "Feature": "campaign",
+        "Mean": 2.538,
+        "Median": 2.0,
+        "Std": 2.666,
+        "Min": 1.0,
+        "Max": 35.0,
+        "IQR": 2.0,
+        "IQR_Outliers": 140,
+        "Outlier_Pct": 5.67,
+        "Note": ""
+      },
+      {
+        "Feature": "pdays",
+        "Mean": 961.624,
+        "Median": 999.0,
+        "Std": 189.039,
+        "Min": 0.0,
+        "Max": 999.0,
+        "IQR": 0.0,
+        "IQR_Outliers": 93,
+        "Outlier_Pct": 3.76,
+        "Note": "Includes sentinel 999 (96.24%)"
+      },
+      {
+        "Feature": "previous",
+        "Mean": 0.184,
+        "Median": 0.0,
+        "Std": 0.518,
+        "Min": 0.0,
+        "Max": 5.0,
+        "IQR": 0.0,
+        "IQR_Outliers": 353,
+        "Outlier_Pct": 14.29,
+        "Note": "Zero-inflated (85.7% zero)"
+      },
+      {
+        "Feature": "emp.var.rate",
+        "Mean": 0.069,
+        "Median": 1.1,
+        "Std": 1.571,
+        "Min": -3.4,
+        "Max": 1.4,
+        "IQR": 3.2,
+        "IQR_Outliers": 0,
+        "Outlier_Pct": 0.0,
+        "Note": ""
+      },
+      {
+        "Feature": "cons.price.idx",
+        "Mean": 93.58,
+        "Median": 93.749,
+        "Std": 0.586,
+        "Min": 92.201,
+        "Max": 94.767,
+        "IQR": 0.919,
+        "IQR_Outliers": 0,
+        "Outlier_Pct": 0.0,
+        "Note": ""
+      },
+      {
+        "Feature": "cons.conf.idx",
+        "Mean": -40.552,
+        "Median": -41.8,
+        "Std": 4.59,
+        "Min": -50.8,
+        "Max": -26.9,
+        "IQR": 6.3,
+        "IQR_Outliers": 26,
+        "Outlier_Pct": 1.05,
+        "Note": ""
+      },
+      {
+        "Feature": "euribor3m",
+        "Mean": 3.606,
+        "Median": 4.857,
+        "Std": 1.738,
+        "Min": 0.637,
+        "Max": 5.045,
+        "IQR": 3.627,
+        "IQR_Outliers": 0,
+        "Outlier_Pct": 0.0,
+        "Note": ""
+      },
+      {
+        "Feature": "nr.employed",
+        "Mean": 5166.105,
+        "Median": 5191.0,
+        "Std": 73.552,
+        "Min": 4963.6,
+        "Max": 5228.1,
+        "IQR": 129.0,
+        "IQR_Outliers": 0,
+        "Outlier_Pct": 0.0,
+        "Note": ""
+      },
+      {
+        "Feature": "pdays (contacted only)",
+        "Mean": 5.914,
+        "Median": 6.0,
+        "Std": 3.682,
+        "Min": 0.0,
+        "Max": 18.0,
+        "IQR": 4.0,
+        "IQR_Outliers": 5,
+        "Outlier_Pct": 5.38,
+        "Note": "n=93 (pdays != 999)"
+      }
+    ],
+    "poutcome_stats": [
+      {
+        "poutcome": "nonexistent",
+        "count": 2118,
+        "sub_rate": 0.08498583569405099,
+        "sub_pct": 8.498583569405099
+      },
+      {
+        "poutcome": "failure",
+        "count": 272,
+        "sub_rate": 0.16176470588235295,
+        "sub_pct": 16.176470588235293
+      },
+      {
+        "poutcome": "success",
+        "count": 81,
+        "sub_rate": 0.5802469135802469,
+        "sub_pct": 58.0246913580247
+      }
+    ],
+    "contact_stats": [
+      {
+        "contact": "cellular",
+        "count": 1574,
+        "sub_rate": 0.1397712833545108,
+        "sub_pct": 13.97712833545108
+      },
+      {
+        "contact": "telephone",
+        "count": 897,
+        "sub_rate": 0.056856187290969896,
+        "sub_pct": 5.68561872909699
+      }
+    ],
+    "top_correlations": {
+      "emp_var_rate_vs_euribor3m": 0.97,
+      "euribor3m_vs_nr_employed": 0.943,
+      "emp_var_rate_vs_nr_employed": 0.898,
+      "emp_var_rate_vs_cons_price_idx": 0.76
+    }
+  },
+  "preprocessing": {
+    "input_width_val": 62,
+    "input_width_final": 63,
+    "added_features_in_refit": [
+      "cat__education_illiterate"
+    ],
+    "pdays_contacted_train_median": 6.0
+  },
+  "baselines": {
+    "logreg_val_n_iter": 69,
+    "logreg_final_n_iter": 55,
+    "logreg_val_params": 63,
+    "logreg_final_params": 64,
+    "dummy_val": {
+      "Accuracy": 0.8907766990291263,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "Specificity": 1.0,
+      "F1": 0.0,
+      "ROC_AUC": 0.5,
+      "AP": 0.10922330097087378,
+      "TN": 734,
+      "FP": 0,
+      "FN": 90,
+      "TP": 0,
+      "Pred_Pos": 0
+    },
+    "logreg_val": {
+      "Accuracy": 0.9029126213592233,
+      "Precision": 0.631578947368421,
+      "Recall": 0.26666666666666666,
+      "Specificity": 0.9809264305177112,
+      "F1": 0.375,
+      "ROC_AUC": 0.7901755979412656,
+      "AP": 0.4699954850808317,
+      "TN": 720,
+      "FP": 14,
+      "FN": 66,
+      "TP": 24,
+      "Pred_Pos": 38
+    }
+  },
+  "search": {
+    "total_space_size": 1296,
+    "eligible_space_size": 1290,
+    "manual_total_time_sec": 5.5613,
+    "random_total_time_sec": 10.5204,
+    "best_manual_id": "M1",
+    "best_manual_ap": 0.48150176232912345,
+    "best_random_id": "R1",
+    "best_random_ap": 0.48212947349861457,
+    "selected_id": "R1",
+    "selected_config": {
+      "id": "R1",
+      "search": "Random",
+      "hidden_units": [
+        64,
+        32
+      ],
+      "activation": "tanh",
+      "optimizer": "AdamW",
+      "lr": 0.01,
+      "batch_size": 32,
+      "scaler": "MinMaxScaler",
+      "dropout": 0.0
+    },
+    "selected_best_epoch": 4,
+    "selected_stopping_epoch": 14,
+    "selected_best_val_loss": 0.26736941933631897,
+    "selected_val_metrics": {
+      "Accuracy": 0.9077669902912622,
+      "Precision": 0.7058823529411765,
+      "Recall": 0.26666666666666666,
+      "Specificity": 0.9863760217983651,
+      "F1": 0.3870967741935484,
+      "ROC_AUC": 0.7709355131698455,
+      "AP": 0.48212947349861457,
+      "TN": 724,
+      "FP": 10,
+      "FN": 66,
+      "TP": 24,
+      "Pred_Pos": 34
+    },
+    "selected_train_loss_at_best": 0.28592774016878375,
+    "selected_train_loss_at_stop": 0.2534279958203658,
+    "selected_val_loss_at_stop": 0.29090672731399536,
+    "val_param_count": 6145,
+    "val_param_breakdown": [
+      [
+        "Linear_1 (62 -> 64)",
+        62,
+        64,
+        4032
+      ],
+      [
+        "Linear_2 (64 -> 32)",
+        64,
+        32,
+        2080
+      ],
+      [
+        "Linear_3 (32 -> 1)",
+        32,
+        1,
+        33
+      ]
+    ],
+    "final_param_count": 6209,
+    "final_param_breakdown": [
+      [
+        "Linear_1 (63 -> 64)",
+        63,
+        64,
+        4096
+      ],
+      [
+        "Linear_2 (64 -> 32)",
+        64,
+        32,
+        2080
+      ],
+      [
+        "Linear_3 (32 -> 1)",
+        32,
+        1,
+        33
+      ]
+    ],
+    "candidates": {
+      "M1": {
+        "config": {
+          "id": "M1",
+          "search": "Manual",
+          "hidden_units": [
+            32
+          ],
+          "activation": "ReLU",
+          "optimizer": "Adam",
+          "lr": 0.001,
+          "batch_size": 64,
+          "scaler": "StandardScaler",
+          "dropout": 0.0
+        },
+        "best_epoch": 13,
+        "stopping_epoch": 23,
+        "best_val_loss": 0.2702861726284027,
+        "train_loss_at_best": 0.2720532094187603,
+        "val_loss_at_stop": 0.2717926800251007,
+        "train_time": 0.6087115999998787,
+        "param_count": 2049,
+        "val_metrics": {
+          "Accuracy": 0.9077669902912622,
+          "Precision": 0.75,
+          "Recall": 0.23333333333333334,
+          "Specificity": 0.9904632152588556,
+          "F1": 0.3559322033898305,
+          "ROC_AUC": 0.7862851952770209,
+          "AP": 0.48150176232912345,
+          "TN": 727,
+          "FP": 7,
+          "FN": 69,
+          "TP": 21,
+          "Pred_Pos": 28
+        }
+      },
+      "M2": {
+        "config": {
+          "id": "M2",
+          "search": "Manual",
+          "hidden_units": [
+            32
+          ],
+          "activation": "ReLU",
+          "optimizer": "SGD",
+          "lr": 0.001,
+          "batch_size": 64,
+          "scaler": "StandardScaler",
+          "dropout": 0.0
+        },
+        "best_epoch": 100,
+        "stopping_epoch": 100,
+        "best_val_loss": 0.2776528000831604,
+        "train_loss_at_best": 0.28069256469215376,
+        "val_loss_at_stop": 0.2776528000831604,
+        "train_time": 2.2647597999994105,
+        "param_count": 2049,
+        "val_metrics": {
+          "Accuracy": 0.904126213592233,
+          "Precision": 0.7391304347826086,
+          "Recall": 0.18888888888888888,
+          "Specificity": 0.9918256130790191,
+          "F1": 0.3008849557522124,
+          "ROC_AUC": 0.7760672116257947,
+          "AP": 0.45001186133076015,
+          "TN": 728,
+          "FP": 6,
+          "FN": 73,
+          "TP": 17,
+          "Pred_Pos": 23
+        }
+      },
+      "M3": {
+        "config": {
+          "id": "M3",
+          "search": "Manual",
+          "hidden_units": [
+            32
+          ],
+          "activation": "ReLU",
+          "optimizer": "AdamW",
+          "lr": 0.001,
+          "batch_size": 64,
+          "scaler": "StandardScaler",
+          "dropout": 0.0
+        },
+        "best_epoch": 13,
+        "stopping_epoch": 23,
+        "best_val_loss": 0.2701858878135681,
+        "train_loss_at_best": 0.2717575382023676,
+        "val_loss_at_stop": 0.271542489528656,
+        "train_time": 0.6076026999999158,
+        "param_count": 2049,
+        "val_metrics": {
+          "Accuracy": 0.9089805825242718,
+          "Precision": 0.7586206896551724,
+          "Recall": 0.24444444444444444,
+          "Specificity": 0.9904632152588556,
+          "F1": 0.3697478991596639,
+          "ROC_AUC": 0.7860429912201029,
+          "AP": 0.4811827906851589,
+          "TN": 727,
+          "FP": 7,
+          "FN": 68,
+          "TP": 22,
+          "Pred_Pos": 29
+        }
+      },
+      "M4": {
+        "config": {
+          "id": "M4",
+          "search": "Manual",
+          "hidden_units": [
+            32
+          ],
+          "activation": "ReLU",
+          "optimizer": "Adam",
+          "lr": 0.001,
+          "batch_size": 64,
+          "scaler": "MinMaxScaler",
+          "dropout": 0.0
+        },
+        "best_epoch": 23,
+        "stopping_epoch": 33,
+        "best_val_loss": 0.2720639109611511,
+        "train_loss_at_best": 0.2693575645255348,
+        "val_loss_at_stop": 0.27732622623443604,
+        "train_time": 0.8453403000003163,
+        "param_count": 2049,
+        "val_metrics": {
+          "Accuracy": 0.9016990291262136,
+          "Precision": 0.6216216216216216,
+          "Recall": 0.25555555555555554,
+          "Specificity": 0.9809264305177112,
+          "F1": 0.36220472440944884,
+          "ROC_AUC": 0.7812140478353011,
+          "AP": 0.4707047620772962,
+          "TN": 720,
+          "FP": 14,
+          "FN": 67,
+          "TP": 23,
+          "Pred_Pos": 37
+        }
+      },
+      "M5": {
+        "config": {
+          "id": "M5",
+          "search": "Manual",
+          "hidden_units": [
+            32
+          ],
+          "activation": "ReLU",
+          "optimizer": "Adam",
+          "lr": 0.001,
+          "batch_size": 64,
+          "scaler": "RobustScaler",
+          "dropout": 0.0
+        },
+        "best_epoch": 13,
+        "stopping_epoch": 23,
+        "best_val_loss": 0.2716614902019501,
+        "train_loss_at_best": 0.27364277665984627,
+        "val_loss_at_stop": 0.2723216116428375,
+        "train_time": 0.5790204000004451,
+        "param_count": 2049,
+        "val_metrics": {
+          "Accuracy": 0.9065533980582524,
+          "Precision": 0.696969696969697,
+          "Recall": 0.25555555555555554,
+          "Specificity": 0.9863760217983651,
+          "F1": 0.37398373983739835,
+          "ROC_AUC": 0.7857402361489555,
+          "AP": 0.47056699673879465,
+          "TN": 724,
+          "FP": 10,
+          "FN": 67,
+          "TP": 23,
+          "Pred_Pos": 33
+        }
+      },
+      "M6": {
+        "config": {
+          "id": "M6",
+          "search": "Manual",
+          "hidden_units": [
+            64,
+            32
+          ],
+          "activation": "ReLU",
+          "optimizer": "Adam",
+          "lr": 0.001,
+          "batch_size": 64,
+          "scaler": "StandardScaler",
+          "dropout": 0.0
+        },
+        "best_epoch": 11,
+        "stopping_epoch": 21,
+        "best_val_loss": 0.27443593740463257,
+        "train_loss_at_best": 0.2631016048715453,
+        "val_loss_at_stop": 0.3041858375072479,
+        "train_time": 0.6558521999995719,
+        "param_count": 6145,
+        "val_metrics": {
+          "Accuracy": 0.9029126213592233,
+          "Precision": 0.625,
+          "Recall": 0.2777777777777778,
+          "Specificity": 0.9795640326975477,
+          "F1": 0.38461538461538464,
+          "ROC_AUC": 0.7799273387829246,
+          "AP": 0.4634762789898208,
+          "TN": 719,
+          "FP": 15,
+          "FN": 65,
+          "TP": 25,
+          "Pred_Pos": 40
+        }
+      },
+      "R1": {
+        "config": {
+          "id": "R1",
+          "search": "Random",
+          "hidden_units": [
+            64,
+            32
+          ],
+          "activation": "tanh",
+          "optimizer": "AdamW",
+          "lr": 0.01,
+          "batch_size": 32,
+          "scaler": "MinMaxScaler",
+          "dropout": 0.0
+        },
+        "best_epoch": 4,
+        "stopping_epoch": 14,
+        "best_val_loss": 0.26736941933631897,
+        "train_loss_at_best": 0.28592774016878375,
+        "val_loss_at_stop": 0.29090672731399536,
+        "train_time": 0.788072800000009,
+        "param_count": 6145,
+        "val_metrics": {
+          "Accuracy": 0.9077669902912622,
+          "Precision": 0.7058823529411765,
+          "Recall": 0.26666666666666666,
+          "Specificity": 0.9863760217983651,
+          "F1": 0.3870967741935484,
+          "ROC_AUC": 0.7709355131698455,
+          "AP": 0.48212947349861457,
+          "TN": 724,
+          "FP": 10,
+          "FN": 66,
+          "TP": 24,
+          "Pred_Pos": 34
+        }
+      },
+      "R2": {
+        "config": {
+          "id": "R2",
+          "search": "Random",
+          "hidden_units": [
+            64,
+            32
+          ],
+          "activation": "ReLU",
+          "optimizer": "Adam",
+          "lr": 0.01,
+          "batch_size": 64,
+          "scaler": "MinMaxScaler",
+          "dropout": 0.0
+        },
+        "best_epoch": 7,
+        "stopping_epoch": 17,
+        "best_val_loss": 0.2755797803401947,
+        "train_loss_at_best": 0.26549323178746354,
+        "val_loss_at_stop": 0.36477404832839966,
+        "train_time": 0.5465523000002577,
+        "param_count": 6145,
+        "val_metrics": {
+          "Accuracy": 0.9016990291262136,
+          "Precision": 0.6153846153846154,
+          "Recall": 0.26666666666666666,
+          "Specificity": 0.9795640326975477,
+          "F1": 0.37209302325581395,
+          "ROC_AUC": 0.7766878595216469,
+          "AP": 0.46416835593100503,
+          "TN": 719,
+          "FP": 15,
+          "FN": 66,
+          "TP": 24,
+          "Pred_Pos": 39
+        }
+      },
+      "R3": {
+        "config": {
+          "id": "R3",
+          "search": "Random",
+          "hidden_units": [
+            16
+          ],
+          "activation": "tanh",
+          "optimizer": "AdamW",
+          "lr": 0.0001,
+          "batch_size": 32,
+          "scaler": "RobustScaler",
+          "dropout": 0.2
+        },
+        "best_epoch": 98,
+        "stopping_epoch": 100,
+        "best_val_loss": 0.27295514941215515,
+        "train_loss_at_best": 0.27753676998137655,
+        "val_loss_at_stop": 0.273139089345932,
+        "train_time": 4.331771900000604,
+        "param_count": 1025,
+        "val_metrics": {
+          "Accuracy": 0.9053398058252428,
+          "Precision": 0.6666666666666666,
+          "Recall": 0.26666666666666666,
+          "Specificity": 0.9836512261580381,
+          "F1": 0.38095238095238093,
+          "ROC_AUC": 0.7803966091432031,
+          "AP": 0.46300776642000563,
+          "TN": 722,
+          "FP": 12,
+          "FN": 66,
+          "TP": 24,
+          "Pred_Pos": 36
+        }
+      },
+      "R4": {
+        "config": {
+          "id": "R4",
+          "search": "Random",
+          "hidden_units": [
+            64
+          ],
+          "activation": "tanh",
+          "optimizer": "SGD",
+          "lr": 0.01,
+          "batch_size": 64,
+          "scaler": "MinMaxScaler",
+          "dropout": 0.0
+        },
+        "best_epoch": 65,
+        "stopping_epoch": 75,
+        "best_val_loss": 0.2703714966773987,
+        "train_loss_at_best": 0.2763377737354914,
+        "val_loss_at_stop": 0.271768182516098,
+        "train_time": 1.7272462000000814,
+        "param_count": 4097,
+        "val_metrics": {
+          "Accuracy": 0.9053398058252428,
+          "Precision": 0.6875,
+          "Recall": 0.24444444444444444,
+          "Specificity": 0.9863760217983651,
+          "F1": 0.36065573770491804,
+          "ROC_AUC": 0.7861338177414472,
+          "AP": 0.4680389233992234,
+          "TN": 724,
+          "FP": 10,
+          "FN": 68,
+          "TP": 22,
+          "Pred_Pos": 32
+        }
+      },
+      "R5": {
+        "config": {
+          "id": "R5",
+          "search": "Random",
+          "hidden_units": [
+            32
+          ],
+          "activation": "ReLU",
+          "optimizer": "AdamW",
+          "lr": 0.001,
+          "batch_size": 64,
+          "scaler": "MinMaxScaler",
+          "dropout": 0.0
+        },
+        "best_epoch": 23,
+        "stopping_epoch": 33,
+        "best_val_loss": 0.27281609177589417,
+        "train_loss_at_best": 0.27001108171871346,
+        "val_loss_at_stop": 0.27746981382369995,
+        "train_time": 0.8605491999996957,
+        "param_count": 2049,
+        "val_metrics": {
+          "Accuracy": 0.9016990291262136,
+          "Precision": 0.6153846153846154,
+          "Recall": 0.26666666666666666,
+          "Specificity": 0.9795640326975477,
+          "F1": 0.37209302325581395,
+          "ROC_AUC": 0.7809264305177112,
+          "AP": 0.4641548864519123,
+          "TN": 719,
+          "FP": 15,
+          "FN": 66,
+          "TP": 24,
+          "Pred_Pos": 39
+        }
+      },
+      "R6": {
+        "config": {
+          "id": "R6",
+          "search": "Random",
+          "hidden_units": [
+            32
+          ],
+          "activation": "ReLU",
+          "optimizer": "SGD",
+          "lr": 0.0001,
+          "batch_size": 64,
+          "scaler": "StandardScaler",
+          "dropout": 0.0
+        },
+        "best_epoch": 100,
+        "stopping_epoch": 100,
+        "best_val_loss": 0.30522993206977844,
+        "train_loss_at_best": 0.30967370039270453,
+        "val_loss_at_stop": 0.30522993206977844,
+        "train_time": 2.266253400000096,
+        "param_count": 2049,
+        "val_metrics": {
+          "Accuracy": 0.8907766990291263,
+          "Precision": 0.0,
+          "Recall": 0.0,
+          "Specificity": 1.0,
+          "F1": 0.0,
+          "ROC_AUC": 0.7468816227671813,
+          "AP": 0.3756577431602836,
+          "TN": 734,
+          "FP": 0,
+          "FN": 90,
+          "TP": 0,
+          "Pred_Pos": 0
+        }
+      }
+    }
+  },
+  "test": {
+    "metrics": {
+      "Dummy": {
+        "Accuracy": 0.8907766990291263,
+        "Precision": 0.0,
+        "Recall": 0.0,
+        "Specificity": 1.0,
+        "F1": 0.0,
+        "ROC_AUC": 0.5,
+        "AP": 0.10922330097087378,
+        "TN": 734,
+        "FP": 0,
+        "FN": 90,
+        "TP": 0,
+        "Pred_Pos": 0
+      },
+      "LogReg": {
+        "Accuracy": 0.9114077669902912,
+        "Precision": 0.7428571428571429,
+        "Recall": 0.28888888888888886,
+        "Specificity": 0.9877384196185286,
+        "F1": 0.416,
+        "ROC_AUC": 0.7963518013926734,
+        "AP": 0.5182666632558965,
+        "TN": 725,
+        "FP": 9,
+        "FN": 64,
+        "TP": 26,
+        "Pred_Pos": 35
+      },
+      "MLP_S1": {
+        "Accuracy": 0.912621359223301,
+        "Precision": 0.8,
+        "Recall": 0.26666666666666666,
+        "Specificity": 0.9918256130790191,
+        "F1": 0.4,
+        "ROC_AUC": 0.8003178928247048,
+        "AP": 0.5188128956822989,
+        "TN": 728,
+        "FP": 6,
+        "FN": 66,
+        "TP": 24,
+        "Pred_Pos": 30
+      },
+      "MLP_S2": {
+        "Accuracy": 0.9053398058252428,
+        "Precision": 0.7307692307692307,
+        "Recall": 0.2111111111111111,
+        "Specificity": 0.9904632152588556,
+        "F1": 0.3275862068965517,
+        "ROC_AUC": 0.790115046927036,
+        "AP": 0.5156127066573459,
+        "TN": 727,
+        "FP": 7,
+        "FN": 71,
+        "TP": 19,
+        "Pred_Pos": 26
+      },
+      "MLP_S3": {
+        "Accuracy": 0.8968446601941747,
+        "Precision": 0.8571428571428571,
+        "Recall": 0.06666666666666667,
+        "Specificity": 0.9986376021798365,
+        "F1": 0.12371134020618557,
+        "ROC_AUC": 0.8167877686951256,
+        "AP": 0.5184198733188676,
+        "TN": 733,
+        "FP": 1,
+        "FN": 84,
+        "TP": 6,
+        "Pred_Pos": 7
+      }
+    },
+    "stability_mean": {
+      "Accuracy": 0.9049352750809061,
+      "Precision": 0.7959706959706959,
+      "Recall": 0.18148148148148147,
+      "Specificity": 0.9936421435059039,
+      "F1": 0.2837658490342458,
+      "ROC_AUC": 0.8024069028156221,
+      "AP": 0.5176151585528376
+    },
+    "stability_sd": {
+      "Accuracy": 0.007896125119718121,
+      "Precision": 0.06328309275727327,
+      "Recall": 0.103239702701973,
+      "Specificity": 0.004379496258398266,
+      "F1": 0.14326208048555958,
+      "ROC_AUC": 0.013458510084184427,
+      "AP": 0.0017452727121735478
+    },
+    "mlp_total_runs": 15
+  }
+}
